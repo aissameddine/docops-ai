@@ -91,4 +91,24 @@ Daily journal, oldest entry first. The README holds the polished summary.
 
 **Learned:** the metric (share of numeric chunks) turned a vague worry into a before/after number; real PDFs hide many extraction defects that clean test data never shows.
 
-**Next:** Day 4 — embeddings. Compare multilingual models and check each model's maximum sequence length against our chunk sizes.
+## Embedding model comparison (Syntec benchmark)
+
+Setup: 90 Syntec articles laid out as 3 PDFs (177 chunks, 800/100), 100 questions,
+page-level scoring, brute-force cosine search, CPU laptop.
+
+| model | dim | max tokens | hit@1 | hit@5 | MRR | embed time (s) |
+|---|---|---|---|---|---|---|
+| bge-m3 | 1024 | 8192 | 0.84 | 0.96 | 0.89 | 7.4 |
+| e5-base | 768 | 512 | 0.80 | 0.92 | 0.85 | 2.2 |
+| e5-small | 384 | 512 | 0.61 | 0.93 | 0.74 | 0.8 |
+| minilm | 384 | 128 | 0.53 | 0.88 | 0.67 | 0.4 |
+
+Findings:
+- bge-m3 and e5-base lead. With 100 questions the margin of error is about 4 points, so
+  their gap is not significant.
+- e5-small finds the right page as often as e5-base in the top 5 but ranks it lower.
+- minilm truncates chunks to 128 tokens and is last on every metric.
+- A first run reported 180-320 s per model because the timer included model download.
+  Fixed by loading the model before starting the timer.
+
+Limits: legal-style text, page-level (lenient) scoring, one chunking setup.
