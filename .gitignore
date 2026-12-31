@@ -16,3 +16,4 @@ wheels/
 mlruns/
 data/raw/*
 !data/raw/.gitkeep
+data/syntec/
