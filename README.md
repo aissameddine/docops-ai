@@ -4,7 +4,7 @@
 
 DocOps AI is an end-to-end RAG project (retrieval-augmented generation), built step by step with engineering practices from the start: tests, linting, reproducible setup, and measured decisions.
 
-> **Work in progress.** The document-processing half of the pipeline (reading PDFs, cleaning them, splitting them into chunks) is built and tested. Search, answer generation, evaluation and deployment come next. Every step is logged in [docs/devlog.md](docs/devlog.md).
+> **Work in progress.** The document-processing half of the pipeline (reading PDFs, cleaning them, splitting them into chunks) and the embedding step (with a measured model comparison) are built and tested. Vector search, answer generation, full evaluation and deployment come next. Every step is logged in [docs/devlog.md](docs/devlog.md).
 
 ## The problem
 
@@ -30,7 +30,7 @@ Sources:   lab_report.pdf, page 6
 | 1. Parse | Read each PDF page by page: text, page number, metadata | Done |
 | 2. Clean | Fix defects found in real PDFs (see below) | Done |
 | 3. Chunk | Cut pages into overlapping passages of controlled size | Done |
-| 4. Embed | Turn each passage into a vector that captures its meaning | Planned |
+| 4. Embed | Turn each passage into a vector that captures its meaning | Done (default model to confirm) |
 | 5. Index and search | Store vectors in Qdrant, retrieve the closest passages to a question | Planned |
 | 6. Answer | Give the passages to an LLM, require a cited answer | Planned |
 | 7. Evaluate | Score retrieval and answers on a 100-question benchmark | Planned |
@@ -46,6 +46,17 @@ Sources:   lab_report.pdf, page 6
   - source-code line numbers, which made 42-57% of a lab report's chunks mostly bare numbers. After the fix: 7-14%.
 - **Page-aware chunking.** Configurable size and overlap; a chunk never crosses a page break, so every citation points to one exact page. Each chunk keeps its character offsets in the page text.
 - **A measured default.** A small script compares chunk sizes and overlaps on real documents. Overlap removed tiny leftover fragments (smallest chunk went from 8 to 85 characters) at almost no cost, so the default is 800 characters with 100 overlap, to be re-checked on retrieval quality later.
+- **Embeddings.** One `Embedder` interface over multilingual sentence-transformers models. Vectors are normalized (dot product equals cosine similarity) and the query/passage prefixes that E5 models require are applied automatically. Tests use a fake encoder, so they run without downloading any model.
+- **A measured embedding comparison.** Retrieval is scored on the public French [Syntec](https://huggingface.co/datasets/mteb/SyntecRetrieval) benchmark (100 questions, 90 articles). The dataset has no pages, so a script lays the articles out as three real PDFs and records the page(s) of each answer. Those PDFs then go through the same ingestion, cleaning and chunking pipeline as any document (177 chunks).
+
+  | Model | Dim | hit@1 | hit@5 | MRR | Embed time (177 chunks) |
+  |---|---|---|---|---|---|
+  | bge-m3 | 1024 | 0.84 | 0.96 | 0.89 | 7.4 s |
+  | e5-base | 768 | 0.80 | 0.92 | 0.85 | 2.2 s |
+  | e5-small | 384 | 0.61 | 0.93 | 0.74 | 0.8 s |
+  | MiniLM | 384 | 0.53 | 0.88 | 0.67 | 0.4 s |
+
+  `bge-m3` and `e5-base` lead, and their gap is within noise on 100 questions. `e5-small` finds the right page as often in the top 5 but ranks it lower. MiniLM reads only 128 tokens, so it truncates chunks, and is last on every metric. Limits: legal text, lenient page-level scoring (a page holds several articles), one chunking setup. The final default will be chosen on my own PDFs.
 - **Engineering base.** Reproducible environment (`uv` and a lockfile), automated tests (`pytest`), linting and formatting (`ruff`), pre-commit hooks, and work done through pull requests.
 
 ## Skills demonstrated
@@ -54,9 +65,9 @@ Sources:   lab_report.pdf, page 6
 |---|---|---|
 | Document processing and data cleaning | Ingestion, cleaning, layout handling | Built |
 | Software engineering practices | Tests, linting, pre-commit, pull requests, reproducible setup | Built |
-| Evidence-based decisions | Stats script, results tables in the devlog | Built |
-| RAG: embeddings, vector search, cited answers | Qdrant, multilingual embedding models, LLM generation | Planned |
-| Evaluation | 100-question benchmark, retrieval and answer metrics | Planned |
+| Evidence-based decisions | Chunking stats script, embedding comparison tables in the devlog | Built |
+| RAG: embeddings, vector search, cited answers | Multilingual embeddings built and compared; Qdrant and LLM generation planned | In progress |
+| Evaluation | Retrieval scoring (hit@k, MRR) on a public benchmark; own 100-question benchmark planned | In progress |
 | MLOps | Docker, GitHub Actions CI, MLflow experiment tracking | Planned |
 | Agentic AI and safety | Structured outputs, tool calling, guardrails, prompt-injection tests | Planned |
 
@@ -65,7 +76,7 @@ Sources:   lab_report.pdf, page 6
 - [x] Project skeleton, tooling, first push
 - [x] PDF ingestion: text, page number, metadata
 - [x] Text cleaning and chunking, compared on real documents
-- [ ] Embeddings (multilingual model comparison)
+- [x] Embeddings (multilingual model comparison)
 - [ ] Qdrant setup and retrieval
 - [ ] First end-to-end question returning relevant chunks (MVP)
 - [ ] LLM generation with citations
@@ -87,13 +98,29 @@ make test
 
 ```python
 from docops_ai.chunking import ChunkingConfig, chunk_pages
+from docops_ai.embeddings import PRESETS, Embedder
 from docops_ai.ingestion import ingest_pdf
 
-pages = ingest_pdf("data/raw/report.pdf")   # your own PDF (data/raw is git-ignored)
+pages = ingest_pdf("data/raw/report.pdf")  # your own PDF (data/raw is git-ignored)
 chunks = chunk_pages(pages, ChunkingConfig(chunk_size=800, overlap=100))
 print(len(pages), "pages ->", len(chunks), "chunks")
-print(chunks[0].source, "page", chunks[0].page_number)
+
+embedder = Embedder(PRESETS["e5-base"])  # downloads the model on first use
+vectors = embedder.embed_passages([c.text for c in chunks])
+query = embedder.embed_query("Which MPI call starts a send without waiting?")
+best = (vectors @ query).argmax()
+print(chunks[best].source, "page", chunks[best].page_number)
 ```
+
+Reproduce the model comparison (downloads the Syntec dataset and several models, a few GB in total):
+
+```bash
+uv run python scripts/build_syntec_pdfs.py
+uv run python scripts/compare_embeddings.py --pdf-dir data/syntec \
+    --gold data/syntec/gold.json --models e5-small e5-base minilm bge-m3
+```
+
+The Syntec license is listed as unknown, so the generated files stay out of git (`data/syntec/` is ignored).
 
 <details>
 <summary><b>Glossary for non-specialists</b></summary>
@@ -103,16 +130,18 @@ print(chunks[0].source, "page", chunks[0].page_number)
 - **Embedding:** a list of numbers representing the meaning of a text, so that similar texts end up close together.
 - **Vector database (Qdrant):** a database that finds the closest embeddings to a question quickly.
 - **Evaluation benchmark:** a fixed set of questions with known answers, used to measure whether a change really improves the system.
+- **hit@k:** the share of questions for which a correct page appears among the top k results (hit@1: first result, hit@5: top five).
+- **MRR (mean reciprocal rank):** the average of 1/rank of the first correct result, so finding the answer first scores 1, second scores 0.5, and so on.
 - **MLOps:** the practices that make an ML system reproducible, tested and deployable.
 
 </details>
 
 ## Tech stack
 
-Python 3.12 · PyMuPDF · Pydantic · pytest · ruff · uv
-Planned: sentence-transformers · Qdrant · FastAPI · PostgreSQL · MLflow · Docker · GitHub Actions · AWS
+Python 3.12 · PyMuPDF · Pydantic · sentence-transformers · pytest · ruff · uv
+Planned: Qdrant · FastAPI · PostgreSQL · MLflow · Docker · GitHub Actions · AWS
 
 ## Author
 
 Aissam Eddine Boukhelkhal, Master 2 Data Science, looking for an AI / ML engineering internship starting early 2027.
-[LinkedIn](www.linkedin.com/in/aissam-eddine-boukhelkhal-769162192) · aissam-eddine.boukhelkhal@etu.univ-lyon1.fr
+[LinkedIn](https://www.linkedin.com/in/aissam-eddine-boukhelkhal-769162192) · aissam-eddine.boukhelkhal@etu.univ-lyon1.fr
