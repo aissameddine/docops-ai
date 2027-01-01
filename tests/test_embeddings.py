@@ -1,7 +1,6 @@
 import numpy as np
 
-from docops_ai.embeddings import Embedder, EmbeddingConfig
-
+from docops_ai.embeddings import DEFAULT_PRESET, PRESETS, Embedder, EmbeddingConfig
 
 class FakeEncoder:
     def __init__(self):
@@ -40,3 +39,6 @@ def test_prefixes_are_applied():
 def test_no_model_loaded_when_encoder_injected():
     emb, _ = make()
     assert emb.encoder is not None
+
+def test_default_preset_exists():
+    assert DEFAULT_PRESET in PRESETS

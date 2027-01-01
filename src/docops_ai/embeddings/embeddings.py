@@ -22,6 +22,8 @@ PRESETS: dict[str, EmbeddingConfig] = {
     "bge-m3": EmbeddingConfig("BAAI/bge-m3"),
 }
 
+DEFAULT_PRESET = "e5-base"  # chosen on Syntec and real-document benchmarks, see devlog
+
 
 class Embedder:
     def __init__(self, config: EmbeddingConfig, encoder: Any | None = None) -> None:

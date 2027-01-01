@@ -1,3 +1,3 @@
-from docops_ai.embeddings.embeddings import PRESETS, Embedder, EmbeddingConfig
+from docops_ai.embeddings.embeddings import DEFAULT_PRESET, PRESETS, Embedder, EmbeddingConfig
 
-__all__ = ["PRESETS", "Embedder", "EmbeddingConfig"]
+__all__ = ["DEFAULT_PRESET", "PRESETS", "Embedder", "EmbeddingConfig"]
