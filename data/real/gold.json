@@ -1,0 +1,250 @@
+[
+  {
+    "question": "Combien de temps doit-on garder les journaux d'événements critiques pour la sécurité ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      51
+    ],
+    "anchor": "gardés pendant au moins un an"
+  },
+  {
+    "question": "Sous quel délai faut-il installer les correctifs de sécurité une fois publiés par l'éditeur ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      48
+    ],
+    "anchor": "dans le mois qui suit leur publication"
+  },
+  {
+    "question": "Que faire en premier lorsqu'un poste de travail semble avoir été compromis ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      56
+    ],
+    "anchor": "déconnecter la machine du réseau"
+  },
+  {
+    "question": "Quels ports d'administration faut-il bloquer par défaut sur les postes Windows ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      26
+    ],
+    "anchor": "ports TCP 135, 445 et 3389"
+  },
+  {
+    "question": "Quel protocole sécurisé a remplacé Telnet et rlogin pour l'accès à distance ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      31
+    ],
+    "anchor": "SSH (Secure SHell) venu remplacer"
+  },
+  {
+    "question": "Quel chiffrement est recommandé pour un réseau Wi-Fi d'entreprise ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      30
+    ],
+    "anchor": "mode WPA2, algorithme AES CCMP"
+  },
+  {
+    "question": "Pourquoi ne faut-il pas rediriger sa messagerie professionnelle vers une boîte personnelle ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      34
+    ],
+    "anchor": "constitue une fuite irrémédiable d'informations"
+  },
+  {
+    "question": "À quelle fréquence minimale faut-il auditer la sécurité du système d'information ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      54
+    ],
+    "anchor": "audits réguliers (au moins une fois par an)"
+  },
+  {
+    "question": "Quel exercice faut-il organiser au moins une fois par an pour les sauvegardes ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      53
+    ],
+    "anchor": "un exercice de restauration des données"
+  },
+  {
+    "question": "Quelle méthode d'analyse de risques l'ANSSI recommande-t-elle ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      59
+    ],
+    "anchor": "méthode EBIOS référencée par l'ANSSI"
+  },
+  {
+    "question": "Quelles sont les trois catégories de facteurs d'authentification pour une authentification forte ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      21
+    ],
+    "anchor": "quelque chose que je possède"
+  },
+  {
+    "question": "Un poste utilisé pour l'administration peut-il naviguer sur Internet ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      39
+    ],
+    "anchor": "ne doit en aucun cas avoir accès à Internet"
+  },
+  {
+    "question": "Comment cloisonner le réseau d'administration quand une séparation physique est impossible ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      40
+    ],
+    "anchor": "cloisonnement logique cryptographique"
+  },
+  {
+    "question": "Que faire des logiciels et systèmes qui ne sont plus maintenus par leur éditeur ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      48
+    ],
+    "anchor": "doivent être isolés du reste du système"
+  },
+  {
+    "question": "Comment transmettre le mot de passe d'un fichier chiffré envoyé par courriel ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      27
+    ],
+    "anchor": "une remise en main propre du mot de passe"
+  },
+  {
+    "question": "Que faire une fois le niveau standard atteint pour toutes les règles du guide ?",
+    "source": "guide_hygiene_informatique_anssi.pdf",
+    "pages": [
+      5
+    ],
+    "anchor": "définir un nouveau plan d'actions en visant le niveau"
+  },
+  {
+    "question": "Dans quel délai faut-il notifier une violation de données personnelles à la CNIL ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      21
+    ],
+    "anchor": "à la CNIL dans les 72 heures"
+  },
+  {
+    "question": "Quel est le délai maximal pour répondre à une personne qui exerce ses droits sur ses données ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      19
+    ],
+    "anchor": "1 mois au maximum"
+  },
+  {
+    "question": "Dans quels cas une analyse d'impact sur la protection des données est-elle nécessaire ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      27
+    ],
+    "anchor": "répondent à au moins 2 de ces"
+  },
+  {
+    "question": "Au bout de combien de temps d'inactivité faut-il supprimer les données d'un client ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      39
+    ],
+    "anchor": "inactivité prolongée de vos clients"
+  },
+  {
+    "question": "Que faire des informations sur les candidats qui ne sont pas retenus à un recrutement ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      44
+    ],
+    "anchor": "supprimez les informations sur les candidats"
+  },
+  {
+    "question": "Que doit contenir chaque fiche du registre des traitements ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      16
+    ],
+    "anchor": "créez une fiche pour chaque activité recensée"
+  },
+  {
+    "question": "Quand faut-il l'accord préalable du destinataire pour lui envoyer de la publicité ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      36
+    ],
+    "anchor": "obtenir l'accord préalable du destinataire de la publicité"
+  },
+  {
+    "question": "Quelles catégories de données sont considérées comme sensibles ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      27
+    ],
+    "anchor": "relatives à l'appartenance syndicale"
+  },
+  {
+    "question": "Quelles informations doit-on donner à une personne lorsqu'on collecte ses données ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      18
+    ],
+    "anchor": "ce qui vous autorise à traiter ces données"
+  },
+  {
+    "question": "Un fichier de coordonnées d'entreprises est-il un traitement de données personnelles ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      14
+    ],
+    "anchor": "n'est pas un traitement de données personnelles"
+  },
+  {
+    "question": "Une entreprise établie hors de l'Union européenne doit-elle respecter le RGPD ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      7
+    ],
+    "anchor": "proposant un site de e-commerce en français"
+  },
+  {
+    "question": "Que doit prévoir le contrat entre une entreprise et son sous-traitant ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      25
+    ],
+    "anchor": "une clause spécifique sur la protection"
+  },
+  {
+    "question": "Comment savoir si la politique de mots de passe est assez exigeante ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      20
+    ],
+    "anchor": "combien de fois vos utilisateurs activent la fonctionnalité"
+  },
+  {
+    "question": "Quand faut-il obligatoirement désigner un délégué à la protection des données ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      28
+    ],
+    "anchor": "Cette désignation est obligatoire pour certaines entreprises"
+  },
+  {
+    "question": "Quelles mesures de sécurité faut-il prévoir pour un site de vente en ligne ?",
+    "source": "guide_rgpd_tpe_pme.pdf",
+    "pages": [
+      52
+    ],
+    "anchor": "l'ensemble du parcours de vente doit être en https"
+  }
+]

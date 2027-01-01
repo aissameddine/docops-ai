@@ -17,3 +17,4 @@ mlruns/
 data/raw/*
 !data/raw/.gitkeep
 data/syntec/
+data/real/*.pdf
