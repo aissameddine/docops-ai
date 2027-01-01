@@ -30,7 +30,7 @@ Sources:   lab_report.pdf, page 6
 | 1. Parse | Read each PDF page by page: text, page number, metadata | Done |
 | 2. Clean | Fix defects found in real PDFs (see below) | Done |
 | 3. Chunk | Cut pages into overlapping passages of controlled size | Done |
-| 4. Embed | Turn each passage into a vector that captures its meaning | Done (default model to confirm) |
+| 4. Embed | Turn each passage into a vector that captures its meaning | Done |
 | 5. Index and search | Store vectors in Qdrant, retrieve the closest passages to a question | Planned |
 | 6. Answer | Give the passages to an LLM, require a cited answer | Planned |
 | 7. Evaluate | Score retrieval and answers on a 100-question benchmark | Planned |
@@ -56,7 +56,7 @@ Sources:   lab_report.pdf, page 6
   | e5-small | 384 | 0.61 | 0.93 | 0.74 | 0.8 s |
   | MiniLM | 384 | 0.53 | 0.88 | 0.67 | 0.4 s |
 
-  `bge-m3` and `e5-base` lead, and their gap is within noise on 100 questions. `e5-small` finds the right page as often in the top 5 but ranks it lower. MiniLM reads only 128 tokens, so it truncates chunks, and is last on every metric. Limits: legal text, lenient page-level scoring (a page holds several articles), one chunking setup. The final default will be chosen on my own PDFs.
+  `bge-m3` and `e5-base` lead, and their gap is within noise on 100 questions. `e5-small` finds the right page as often in the top 5 but ranks it lower. MiniLM reads only 128 tokens, so it truncates chunks, and is last on every metric. Limits: legal text, lenient page-level scoring (a page holds several articles), one chunking setup. Confirmed on two real French PDFs (255 chunks, 31 questions): bge-m3 0.84, e5-base 0.81, e5-small 0.71, MiniLM 0.55 hit@1, the same ranking. Default model: e5-base, equal to bge-m3 within noise, about 3× faster.
 - **Engineering base.** Reproducible environment (`uv` and a lockfile), automated tests (`pytest`), linting and formatting (`ruff`), pre-commit hooks, and work done through pull requests.
 
 ## Skills demonstrated
