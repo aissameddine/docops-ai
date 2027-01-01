@@ -112,3 +112,30 @@ Findings:
   Fixed by loading the model before starting the timer.
 
 Limits: legal-style text, page-level (lenient) scoring, one chunking setup.
+
+## Embedding model comparison (real documents)
+
+Setup: two real French PDFs (ANSSI Guide d'hygiène informatique v2.0, CNIL/Bpifrance
+RGPD guide for small businesses), 255 chunks (800/100), 31 hand-written questions.
+Each question has a text anchor resolved to PDF page numbers by `scripts/resolve_gold.py`.
+
+| model | dim | hit@1 | hit@5 | MRR | embed time (s) |
+|---|---|---|---|---|---|
+| bge-m3 | 1024 | 0.84 | 1.00 | 0.90 | 8.7 |
+| e5-base | 768 | 0.81 | 1.00 | 0.88 | 2.7 |
+| e5-small | 384 | 0.71 | 0.90 | 0.80 | 1.0 |
+| minilm | 384 | 0.55 | 0.84 | 0.67 | 0.6 |
+
+Findings:
+- Same ranking as on Syntec: bge-m3 ~ e5-base > e5-small > minilm.
+- bge-m3 vs e5-base differ by one question at hit@1 (26 vs 25 of 31); both reach
+  hit@5 = 1.00.
+- With 31 questions the 95% margin is about +-14 points, so only the gap to minilm
+  is clearly beyond noise. The Syntec run (100 questions) also shows e5-small behind.
+
+Decision: default model is e5-base. Accuracy within noise of bge-m3, about 3x faster,
+half the download, smaller vectors (768 vs 1024). bge-m3 stays as a challenger in the
+retrieval experiments (chunk size, top-k, reranking).
+
+Limits: two documents in the same area (IT security and data protection), questions
+written by one author, page-level scoring.
